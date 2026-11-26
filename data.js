@@ -42,19 +42,69 @@ const portfolioData = {
     desc: "Graph-based donor matching using Dijkstra's shortest path to find nearby compatible donors and blood banks quickly.",
     tech: ['Java', 'Graph', 'Dijkstra', 'Android'],
     video: 'media/blood.mp4',
-    poster: '',
+    poster: "media/blood.jpg",
     github: 'https://github.com/Sithumini-Anuhansi/Emergency-Blood-Matching-Tool',
     demo: ''
-  }
+  },
+{
+  titleTop: "MILK GUARD",
+  titleOutline: "IOT",
+  subtitle: "Smart Milk Quality Monitoring System",
+  desc: "An IoT-based system that monitors milk quality using sensors and provides real-time data.",
+  tech: ["ESP32", "IoT", "Firebase", "Sensors"],
+  video: "",
+  poster: "media/milkguard.jpg",
+  github: "https://github.com/Binusha0826/MilkGuard-IoT-System",
+  demo: ""
+}
 ],
 
 
   certifications: [
-    { title: 'Introduction to Artificial Intelligence', issuer: 'Simplilearn', date: 'Oct 2026' },
-    { title: 'Problem Solving (Basic)', issuer: 'HackerRank', date: 'Oct 2026' },
-    { title: 'Introduction to Generative AI', issuer: 'Simplilearn', date: 'Oct 2026' },
-    { title: 'SQL (Basic)', issuer: 'HackerRank', date: 'Oct 2026' }
-  ],
+  {
+    title: 'Introduction to Artificial Intelligence',
+    issuer: 'Simplilearn',
+    date: 'Oct 2026',
+    pdf: 'media/certificates/AI.pdf'
+  },
+  {
+    title: 'Fundamentals of Machine Learning and Artificial Intelligence',
+    issuer: 'AWS Training & Certification',
+    date: 'Nov 2026',
+    pdf: 'media/certificates/AWS ML& ai.pdf'
+  },
+  {
+    title: 'Discovering Artificial Intelligence and Machine Learning',
+    issuer: 'Udacity',
+    date: 'Nov 2026',
+    pdf: 'media/certificates/Learn the Latest Tech Skills; Advance Your Career _ Udacity.pdf'
+  },
+  {
+    title: 'Introduction to Generative AI',
+    issuer: 'Simplilearn',
+    date: 'Oct 2026',
+    pdf: 'media/certificates/Generative AI.pdf'
+  },
+  {
+    title: 'Problem Solving (Basic)',
+    issuer: 'HackerRank',
+    date: 'Oct 2026',
+    pdf: 'media/certificates/problem_solving_basic certificate.pdf'
+  },
+  {
+    title: 'SQL (Basic)',
+    issuer: 'HackerRank',
+    date: 'Oct 2026',
+    pdf: 'media/certificates/sql_basic certificate.pdf'
+  },
+  {
+    title: "Maximizing Your Social Impact with Semrush's Social Media Toolkit",
+    issuer: 'Semrush Academy',
+    date: 'Nov 2026',
+    pdf: 'media/certificates/Social.pdf'
+  }
+],
+  
 
   achievements: [
   { type: 'Competition', title: 'IEEEXtreme 20.0 – Top 1000 Globally', org: '24-hour global coding marathon · Team ZyntaxErrors · NIBM' },

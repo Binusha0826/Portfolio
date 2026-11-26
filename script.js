@@ -113,56 +113,110 @@ function typeCode() {
 if (codeEl) typeCode();
 
 
-/* ---------- Auto-generate Projects from data.js ---------- */
+
+
+/* ---------- Auto-generate Project Cards from data.js ---------- */
+
 const projectsList = document.getElementById('projectsList');
 
 function renderProjects() {
-  if (!projectsList) return;
+  if (!projectsList || !portfolioData.projects) return;
+
   projectsList.innerHTML = portfolioData.projects.map((p, i) => {
-    const num = String(i + 1).padStart(2, '0');
-    const media = p.video
-      ? `<video src="${p.video}" ${p.poster ? `poster="${p.poster}"` : ''} muted loop playsinline preload="metadata"></video>`
-      : p.poster
-        ? `<img src="${p.poster}" alt="${p.titleTop} ${p.titleOutline}" />`
-        : `<div class="reel-fallback">${p.titleTop.charAt(0)}</div>`;
-    const badge = p.video ? '<span class="reel-badge"><i></i>DEMO</span>' : '';
-    const tags = p.tech.map(t => `<span>${t}</span>`).join('');
+
+    const media = p.poster
+      ? `
+        <img
+          src="${p.poster}"
+          alt="${p.titleTop} ${p.titleOutline} project preview"
+          loading="lazy"
+        />
+      `
+      : `
+        <div class="project-placeholder">
+          <i class="fa-solid fa-laptop-code"></i>
+          <span>${p.titleTop} ${p.titleOutline}</span>
+        </div>
+      `;
+
+    const tags = p.tech.map(t =>
+      `<span class="project-tech">${t}</span>`
+    ).join('');
+
     const demoBtn = p.demo
-      ? `<a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-primary">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : '';
-    const ghBtn = p.github
-      ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fa-brands fa-github"></i> GitHub</a>` : '';
+      ? `
+        <a
+          href="${p.demo}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Live Demo
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      `
+      : '';
+
+    const githubBtn = p.github
+      ? `
+        <a
+          href="${p.github}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <i class="fa-brands fa-github"></i>
+          GitHub Repo
+        </a>
+      `
+      : '';
 
     return `
-      <article class="project reveal">
-        <div class="p-side">
-          <div class="p-num">${num}</div>
-          <div class="p-tags">${tags}</div>
+      <article class="project-card reveal">
+
+        <div class="project-card-image">
+          ${media}
+          <span class="project-number">
+            ${String(i + 1).padStart(2, '0')}
+          </span>
         </div>
-        <div class="reel">${badge}${media}</div>
-        <div class="p-content">
-          <h3 class="p-title">${p.titleTop}<span class="outline">${p.titleOutline}</span></h3>
-          <p class="p-sub">${p.subtitle}</p>
-          <p class="p-desc">${p.desc}</p>
-          <div class="p-btns">${demoBtn}${ghBtn}</div>
+
+        <div class="project-card-content">
+
+          <h3 class="project-card-title">
+            ${p.titleTop} ${p.titleOutline}
+          </h3>
+
+          <p class="project-card-subtitle">
+            ${p.subtitle}
+          </p>
+
+          <p class="project-card-description">
+            ${p.desc}
+          </p>
+
+          <div class="project-tech-list">
+            ${tags}
+          </div>
+
+          <div class="project-card-buttons">
+            ${demoBtn}
+            ${githubBtn}
+          </div>
+
         </div>
-      </article>`;
+      </article>
+    `;
+
   }).join('');
 
-  // scroll reveal for new cards
-  projectsList.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  // play video only when visible
-  const videoObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const v = e.target;
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-  }, { threshold: 0.5 });
-  projectsList.querySelectorAll('video').forEach(v => videoObserver.observe(v));
+  // Reveal animation
+  projectsList.querySelectorAll('.reveal').forEach(el => {
+    revealObserver.observe(el);
+  });
 }
-renderProjects();
 
+renderProjects();
 
 /* ---------- Auto-generate Skills from data.js ---------- */
 const skillsGrid = document.getElementById('skillsGrid');
@@ -196,6 +250,49 @@ function renderSkills() {
   skillsGrid.querySelectorAll('.skill-card').forEach(c => skillObserver.observe(c));
 }
 renderSkills();
+
+
+
+/* ---------- Certifications Cards ---------- */
+
+const certificationsGrid = document.getElementById('certificationsGrid');
+
+function renderCertifications() {
+  if (!certificationsGrid || !portfolioData.certifications) return;
+
+  certificationsGrid.innerHTML = portfolioData.certifications.map(c => `
+    <a
+      href="${c.pdf}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cert-card reveal"
+      aria-label="View ${c.title} certificate"
+    >
+      <div class="cert-icon">
+        <i class="fa-solid fa-award"></i>
+      </div>
+
+      <div class="cert-content">
+        <h3>${c.title}</h3>
+        <p>${c.issuer}</p>
+        <span class="cert-date">${c.date}</span>
+      </div>
+
+      <div class="cert-view">
+        View Certificate
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+      </div>
+    </a>
+  `).join('');
+
+  certificationsGrid.querySelectorAll('.reveal').forEach(card => {
+    revealObserver.observe(card);
+  });
+}
+
+renderCertifications();
+
+
 
 
 /* ---------- Contact info + footer (from data.js) ---------- */
